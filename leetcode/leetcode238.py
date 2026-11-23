@@ -15,19 +15,20 @@ class Solution:
 
 class Solution:
     def productExceptSelf(self, nums: list[int]) -> list[int]:
-        n = len(nums)
-        answer = [1] * n
+        answer = [1 for _ in range(len(nums))]
 
-        # 1. 왼쪽 원소들의 곱
+        # 왼쪽 수들의 곱을 기억, 초기값 1
         left = 1
-        for i in range(n):
+        for i in range(len(nums)):
+            # 왼쪽 수들을 기억했으므로 삽입
             answer[i] = left
+            # 다음번 순회에 대입하기 위해 현재 수 곱합
             left *= nums[i]
-
-        # 2. 오른쪽 원소들의 곱
+        
+        # 오른쪽 수를 기억
         right = 1
-        for i in range(n - 1, -1, -1):
+        for i in range(len(nums)-1, -1, -1):
+            # answer[i]는 answer[0] ... answer[i-1] 까지의 곱임. answer[i+1] 부터 오른쪽 끝까지의 곱인 right를 곱하기
             answer[i] *= right
             right *= nums[i]
-
         return answer
